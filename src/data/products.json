@@ -7,7 +7,7 @@
     {
         "id": 2,
         "name": "Black Trousers",
-        "image": "black_trousers.png"
+        "image": "black_trouser.png"
     },
     {
         "id": 3,
@@ -17,19 +17,16 @@
     {
         "id": 4,
         "name": "Green Dress",
-        "image": "green_dress.png",
-        "button": "Add to Cart"
+        "image": "green_dress.png"
     },
     {
         "id": 5,
         "name": "Yellow Summer Top",
-        "image": "yellow_summer_top.png",
-        "button": "Add to Cart"
+        "image": "yellow_top.png"
     },
     {
         "id": 6,
         "name": "Running Shoes",
-        "image": "running_shoes.png",
-        "button": "Add to Cart"
+        "image": "black_shoes.png"
     }
 ]
