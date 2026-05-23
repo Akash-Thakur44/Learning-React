@@ -2,19 +2,32 @@ import productsData from "../../data/products.json";
 
 import "./Products.css";
 
-//map of ProductsData
+
+function Product({id, name, image}){
+    return (
+    <div key={id} className="product">
+        {<img 
+        src={require(`../../assets/${image}`)}
+        alt = {name} 
+        />}
+        <div className="product-name">{name}</div>
+        <button className="yellow-button">Add to Cart</button>
+    </div>
+    );
+}
+
+//map of ProductsDatas
 function Products() {
-    return (<div className="products-container">
+    return (
+    <div className="products-container">
         {productsData.map((product) => (
-            <div key={product.id} className="product">
-                {<img 
-                src={require(`../../assets/${product.image}`)}
-                alt = {product.name} 
-                />}
-                <div className="product-name">{product.name}</div>
-                <button className="yellow-button">Add to Cart</button>
-        </div>
-    ))}
+            <Product 
+            key={product.id} 
+            id={product.id} 
+            name = {product.name}
+            image={product.image}
+            />
+        ))}
     </div>
     );
 }
