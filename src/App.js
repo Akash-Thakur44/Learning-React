@@ -2,13 +2,18 @@ import React, {useState} from 'react';
 import Header from './components/Header/Header';
 import Products from './components/Products/Products';
 import Cart from './components/Cart/Cart';
+import AddProduct from './components/AddProduct/AddProduct';
 
 function App() {
   const [showCart, setShowCart] = useState(false);
+  const [showAddProduct, setShowAddProduct] = useState(false);
   const [cartItems,setCartItems] = useState([]);
 
   const openCart = () => setShowCart(true);
   const closeCart = () => setShowCart(false);
+
+  const openAddProduct = () => setShowAddProduct(true);
+  const closeAddProduct = () => setShowAddProduct(false);
 
   const handleAddToCart = (productId, productName, productImage) => {
     const productInCartIndex = cartItems.findIndex(
@@ -59,13 +64,14 @@ function App() {
 
   return (
   <div>
-    <Header openCart={openCart}/>
+    <Header openCart={openCart} openAddProduct={openAddProduct}/>
     <Products onAddToCart={handleAddToCart}/>
     <Cart showCart={showCart} 
     closeCart={closeCart} 
     cartItems={cartItems} 
     onIncQuantity={handleIncreaseQuantity} 
     onDecQuantity={handleDecreaseQuantity}/>
+    <AddProduct showAddProduct={showAddProduct} onCloseAddProduct={closeAddProduct}/>
   </div>
   );
 }
